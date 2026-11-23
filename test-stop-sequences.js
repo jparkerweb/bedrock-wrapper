@@ -399,4 +399,4 @@ console.log('\n');
 main().catch(async (error) => {
     await logOutput(`Fatal Error: ${error.message}`, 'error');
     console.error(error);
-});
+});

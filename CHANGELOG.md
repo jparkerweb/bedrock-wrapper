@@ -25,6 +25,10 @@ Catalog synced with the live Bedrock offering (us-west-2 `ListFoundationModels`)
 - Claude-4-1-Opus, Claude-4-1-Opus-Thinking, Claude-4-5-Sonnet, Claude-4-5-Sonnet-Thinking, DeepSeek-R1, Llama-3-3-70b, Llama-4-Scout-17b, Llama-4-Maverick-17b (marked LEGACY by Bedrock)
 - Palmyra-X4, Palmyra-X5 (LEGACY; dropped by request, no longer invocable on-demand)
 
+### 🔄 Changed
+
+- Updated dependencies: `sharp` 0.34 → 0.35 (includes a high-severity security fix), `dotenv` 17 → 18 and `@aws-sdk/client-bedrock-runtime` 3.1048 → 3.1175
+
 ### 🐛 Fixed
 
 - Claude-Opus-4-7 / -Thinking: modelId was `us.anthropic.claude-opus-4-7-v1` (invalid); now `us.anthropic.claude-opus-4-7`. These models also require `temperature_unsupported` and adaptive thinking, now set.

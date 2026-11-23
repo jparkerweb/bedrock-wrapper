@@ -161,3 +161,11 @@ These models have `converse_api_only: true` in their configuration and the wrapp
 - Check output files for detailed error messages
 - Use `npm run interactive` for debugging specific models
 - Test thinking models with `include_thinking_data: true`
+## Line Endings (do not change them)
+
+Line endings are mixed per file and must be preserved exactly. Never rewrite a whole file in a way that changes them.
+
+- **CRLF**: `CHANGELOG.md`, `README.md`, `AGENTS.md`-style docs, `test-*.js`, `example-*.js`, `interactive-example.js`, `.gitignore`, `.npmignore`, `LICENSE`
+- **LF**: `bedrock-models.js`, `bedrock-wrapper.js`, `utils.js`, `package.json`, `package-lock.json`, `CLAUDE.md`
+
+Rules: use the Edit tool for changes. If a script must rewrite a file, read and write in binary or with `newline=''` (Python) / `'\r\n'`-aware code, and never use `sed -i 's/$/\r/'`-style bulk conversion. Before committing, run `git diff --stat`; a small edit that shows hundreds of changed lines means line endings were altered, so fix it first. Check a file's endings with `git show HEAD:<file> | tr -cd '\r' | wc -c` (non-zero means CRLF).
