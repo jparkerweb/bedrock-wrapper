@@ -34,10 +34,6 @@ Catalog synced with the live Bedrock offering (us-west-2 `ListFoundationModels`)
 - Claude-Opus-4-7 / -Thinking: modelId was `us.anthropic.claude-opus-4-7-v1` (invalid); now `us.anthropic.claude-opus-4-7`. These models also require `temperature_unsupported` and adaptive thinking, now set.
 - `temperature_unsupported` is also honored on the Invoke API path
 
-### ⚠️ Notes
-
-- Final sweep (Converse + Invoke where supported, streaming): all entries not listed below pass. 9 are blocked only by AWS Marketplace access on the test account (their `us.` profile IDs exist): Claude-Fable-5-1, Claude-Fable-5-2, Claude-Opus-5-5, Claude-Sonnet-5 (each + Thinking) and GPT-6.2-Astra. Token limits for the Claude 5.x entries are inferred from comparable Claude entries.
-
 ## [2.12.0] - 2026-05-16
 
 ### 🗑️ Removed (EOL Models)
