@@ -39,7 +39,7 @@ Bedrock Wrapper is an npm package that simplifies the integration of existing Op
     ```javascript
     const openaiChatCompletionsCreateObject = {
         "messages": messages,
-        "model": "Claude-4-5-Sonnet",
+        "model": "Claude-Sonnet-4-6",
         "max_tokens": LLM_MAX_GEN_TOKENS,
         "stream": true,
         "temperature": LLM_TEMPERATURE,
@@ -117,6 +117,10 @@ Bedrock Wrapper is an npm package that simplifies the integration of existing Op
 
     **Note**: Some models only support the Converse API and will automatically use it regardless of the `useConverseAPI` flag:
     - DeepSeek-V3.1
+    - GPT-5.x / GPT-6.x, Grok-4.x, Kimi-K3 / K3.1 (these also reject `temperature`; the wrapper omits it automatically)
+    - GPT-5.x / GPT-6.x, Grok-4.x, Kimi-K3 / K3.1 (these also reject `temperature`; the wrapper omits it automatically)
+    - GPT-5.x / GPT-6.x, Grok-4.x, Kimi-K3 / K3.1 (these also reject `temperature`; the wrapper omits it automatically)
+    - GPT-5.x / GPT-6.x, Grok-4.x, Kimi-K3 / K3.1 (these also reject `temperature`; the wrapper omits it automatically)
 
 ---
 
@@ -124,67 +128,92 @@ Bedrock Wrapper is an npm package that simplifies the integration of existing Op
 
 | modelName                  | AWS Model Id                                    | Image |
 |----------------------------|-------------------------------------------------|-------|
-| Claude-3-5-Haiku           | us.anthropic.claude-3-5-haiku-20241022-v1:0     |  ❌  |
-| Claude-3-5-Sonnet          | us.anthropic.claude-3-5-sonnet-20240620-v1:0    |  ✅  |
-| Claude-3-5-Sonnet-v2       | us.anthropic.claude-3-5-sonnet-20241022-v2:0    |  ✅  |
-| Claude-3-7-Sonnet          | us.anthropic.claude-3-7-sonnet-20250219-v1:0    |  ✅  |
-| Claude-3-7-Sonnet-Thinking | us.anthropic.claude-3-7-sonnet-20250219-v1:0    |  ✅  |
-| Claude-3-Haiku             | us.anthropic.claude-3-haiku-20240307-v1:0       |  ✅  |
-| Claude-4-Opus              | us.anthropic.claude-opus-4-20250514-v1:0        |  ✅  |
-| Claude-4-Opus-Thinking     | us.anthropic.claude-opus-4-20250514-v1:0        |  ✅  |
-| Claude-4-Sonnet            | us.anthropic.claude-sonnet-4-20250514-v1:0      |  ✅  |
-| Claude-4-Sonnet-Thinking   | us.anthropic.claude-sonnet-4-20250514-v1:0      |  ✅  |
-| Claude-4-1-Opus            | us.anthropic.claude-opus-4-1-20250805-v1:0      |  ✅  |
-| Claude-4-1-Opus-Thinking   | us.anthropic.claude-opus-4-1-20250805-v1:0      |  ✅  |
-| Claude-4-5-Haiku           | global.anthropic.claude-haiku-4-5-20251001-v1:0 |  ✅  |
-| Claude-4-5-Haiku-Thinking  | global.anthropic.claude-haiku-4-5-20251001-v1:0 |  ✅  |
-| Claude-4-5-Opus            | global.anthropic.claude-opus-4-5-20251101-v1:0  |  ✅  |
-| Claude-4-5-Opus-Thinking   | global.anthropic.claude-opus-4-5-20251101-v1:0  |  ✅  |
-| Claude-4-5-Sonnet          | us.anthropic.claude-sonnet-4-5-20250929-v1:0    |  ✅  |
-| Claude-4-5-Sonnet-Thinking | us.anthropic.claude-sonnet-4-5-20250929-v1:0    |  ✅  |
-| Claude-Opus-4-6            | us.anthropic.claude-opus-4-6-v1                 |  ✅  |
-| Claude-Sonnet-4-6          | us.anthropic.claude-sonnet-4-6                  |  ✅  |
-| DeepSeek-R1                | us.deepseek.r1-v1:0                             |  ❌  |
-| DeepSeek-V3.1              | deepseek.v3-v1:0                                |  ❌  |
-| Gemma-3-4b                 | google.gemma-3-4b-it                            |  ✅  |
-| Gemma-3-12b                | google.gemma-3-12b-it                           |  ✅  |
-| Gemma-3-27b                | google.gemma-3-27b-it                           |  ✅  |
-| GPT-OSS-120B               | openai.gpt-oss-120b-1:0                         |  ❌  |
-| GPT-OSS-120B-Thinking      | openai.gpt-oss-120b-1:0                         |  ❌  |
-| GPT-OSS-20B                | openai.gpt-oss-20b-1:0                          |  ❌  |
-| GPT-OSS-20B-Thinking       | openai.gpt-oss-20b-1:0                          |  ❌  |
-| Kimi-K2                    | moonshot.kimi-k2-thinking                       |  ❌  |
-| Kimi-K2-Thinking           | moonshot.kimi-k2-thinking                       |  ❌  |
-| Llama-3-8b                 | meta.llama3-8b-instruct-v1:0                    |  ❌  |
-| Llama-3-70b                | meta.llama3-70b-instruct-v1:0                   |  ❌  |
-| Llama-3-1-8b               | us.meta.llama3-1-8b-instruct-v1:0               |  ❌  |
-| Llama-3-1-70b              | us.meta.llama3-1-70b-instruct-v1:0              |  ❌  |
-| Llama-3-1-405b             | meta.llama3-1-405b-instruct-v1:0                |  ❌  |
-| Llama-3-2-1b               | us.meta.llama3-2-1b-instruct-v1:0            |  ❌  |
-| Llama-3-2-3b               | us.meta.llama3-2-3b-instruct-v1:0            |  ❌  |
-| Llama-3-2-11b              | us.meta.llama3-2-11b-instruct-v1:0           |  ❌  |
-| Llama-3-2-90b              | us.meta.llama3-2-90b-instruct-v1:0           |  ❌  |
-| Llama-3-3-70b              | us.meta.llama3-3-70b-instruct-v1:0           |  ❌  |
-| Llama-4-Scout-17b          | us.meta.llama4-scout-17b-instruct-v1:0       |  ✅  |
-| Llama-4-Maverick-17b       | us.meta.llama4-maverick-17b-instruct-v1:0    |  ✅  |
-| Magistral-Small-2509       | mistral.magistral-small-2509                 |  ❌  |
-| MiniMax-M2                 | minimax.minimax-m2                           |  ❌  |
-| Ministral-3-3b             | mistral.ministral-3-3b-instruct              |  ✅  |
-| Ministral-3-8b             | mistral.ministral-3-8b-instruct              |  ✅  |
-| Ministral-3-14b            | mistral.ministral-3-14b-instruct             |  ✅  |
-| Mistral-7b                 | mistral.mistral-7b-instruct-v0:2             |  ❌  |
-| Mistral-Large              | mistral.mistral-large-2402-v1:0              |  ❌  |
-| Mistral-Large-3            | mistral.mistral-large-3-675b-instruct        |  ✅  |
-| Mixtral-8x7b               | mistral.mixtral-8x7b-instruct-v0:1           |  ❌  |
-| Nova-2-Lite                | us.amazon.nova-2-lite-v1:0                   |  ✅  |
-| Nova-Micro                 | us.amazon.nova-micro-v1:0                    |  ❌  |
-| Nova-Lite                  | us.amazon.nova-lite-v1:0                     |  ✅  |
-| Nova-Pro                   | us.amazon.nova-pro-v1:0                      |  ✅  |
-| Qwen3-32B                  | qwen.qwen3-32b-v1:0                          |  ❌  |
-| Qwen3-235B-A22B-2507       | qwen.qwen3-235b-a22b-2507-v1:0               |  ❌  |
-| Qwen3-Coder-30B-A3B        | qwen.qwen3-coder-30b-a3b-v1:0                |  ❌  |
-| Qwen3-Coder-480B-A35B      | qwen.qwen3-coder-480b-a35b-v1:0              |  ❌  |
-| Qwen3-Next-80B-A3B         | qwen.qwen3-next-80b-a3b                      |  ❌  |
+| Claude-Fable-5-2           | us.anthropic.claude-fable-5-2                   |  ✅   |
+| Claude-Fable-5-2-Thinking  | us.anthropic.claude-fable-5-2                   |  ✅   |
+| Claude-Fable-5-1           | us.anthropic.claude-fable-5-1                   |  ✅   |
+| Claude-Fable-5-1-Thinking  | us.anthropic.claude-fable-5-1                   |  ✅   |
+| Claude-Fable-5             | us.anthropic.claude-fable-5                     |  ✅   |
+| Claude-Fable-5-Thinking    | us.anthropic.claude-fable-5                     |  ✅   |
+| Claude-Opus-5-5            | us.anthropic.claude-opus-5-5                    |  ✅   |
+| Claude-Opus-5-5-Thinking   | us.anthropic.claude-opus-5-5                    |  ✅   |
+| Claude-Opus-5              | us.anthropic.claude-opus-5                      |  ✅   |
+| Claude-Opus-5-Thinking     | us.anthropic.claude-opus-5                      |  ✅   |
+| Claude-Opus-4-8            | us.anthropic.claude-opus-4-8                    |  ✅   |
+| Claude-Opus-4-8-Thinking   | us.anthropic.claude-opus-4-8                    |  ✅   |
+| Claude-Sonnet-5-5          | us.anthropic.claude-sonnet-5-5                  |  ✅   |
+| Claude-Sonnet-5-5-Thinking | us.anthropic.claude-sonnet-5-5                  |  ✅   |
+| Claude-Sonnet-5            | us.anthropic.claude-sonnet-5                    |  ✅   |
+| Claude-Sonnet-5-Thinking   | us.anthropic.claude-sonnet-5                    |  ✅   |
+| Claude-Haiku-5-5           | us.anthropic.claude-haiku-5-5                   |  ✅   |
+| Claude-Haiku-5-5-Thinking  | us.anthropic.claude-haiku-5-5                   |  ✅   |
+| Claude-Opus-4-7            | us.anthropic.claude-opus-4-7                    |  ✅   |
+| Claude-Opus-4-7-Thinking   | us.anthropic.claude-opus-4-7                    |  ✅   |
+| Claude-Opus-4-6            | us.anthropic.claude-opus-4-6-v1                 |  ✅   |
+| Claude-Sonnet-4-6          | us.anthropic.claude-sonnet-4-6                  |  ✅   |
+| Claude-4-5-Opus            | global.anthropic.claude-opus-4-5-20251101-v1:0  |  ✅   |
+| Claude-4-5-Opus-Thinking   | global.anthropic.claude-opus-4-5-20251101-v1:0  |  ✅   |
+| Claude-4-5-Haiku           | global.anthropic.claude-haiku-4-5-20251001-v1:0 |  ✅   |
+| Claude-4-5-Haiku-Thinking  | global.anthropic.claude-haiku-4-5-20251001-v1:0 |  ✅   |
+| Nova-Pro                   | us.amazon.nova-pro-v1:0                         |  ✅   |
+| Nova-Lite                  | us.amazon.nova-lite-v1:0                        |  ✅   |
+| Nova-2-Lite                | us.amazon.nova-2-lite-v1:0                      |  ✅   |
+| Nova-Micro                 | us.amazon.nova-micro-v1:0                       |  ❌   |
+| GPT-OSS-120B               | openai.gpt-oss-120b-1:0                         |  ❌   |
+| GPT-OSS-20B                | openai.gpt-oss-20b-1:0                          |  ❌   |
+| GPT-OSS-120B-Thinking      | openai.gpt-oss-120b-1:0                         |  ❌   |
+| GPT-OSS-20B-Thinking       | openai.gpt-oss-20b-1:0                          |  ❌   |
+| Mistral-Large-3            | mistral.mistral-large-3-675b-instruct           |  ✅   |
+| Mistral-Pixtral-Large      | us.mistral.pixtral-large-2502-v1:0              |  ✅   |
+| Ministral-3-3b             | mistral.ministral-3-3b-instruct                 |  ✅   |
+| Ministral-3-8b             | mistral.ministral-3-8b-instruct                 |  ✅   |
+| Ministral-3-14b            | mistral.ministral-3-14b-instruct                |  ✅   |
+| Magistral-Small-2509       | mistral.magistral-small-2509                    |  ✅   |
+| Qwen3-32B                  | qwen.qwen3-32b-v1:0                             |  ❌   |
+| Qwen3-Coder-30B-A3B        | qwen.qwen3-coder-30b-a3b-v1:0                   |  ❌   |
+| Qwen3-235B-A22B-2507       | qwen.qwen3-235b-a22b-2507-v1:0                  |  ❌   |
+| Qwen3-Coder-480B-A35B      | qwen.qwen3-coder-480b-a35b-v1:0                 |  ❌   |
+| Qwen3-Next-80B-A3B         | qwen.qwen3-next-80b-a3b                         |  ❌   |
+| Qwen3-VL-235B-A22B         | qwen.qwen3-vl-235b-a22b                         |  ✅   |
+| DeepSeek-V3.1              | deepseek.v3-v1:0                                |  ❌   |
+| DeepSeek-V3.2              | deepseek.v3.2                                   |  ❌   |
+| Gemma-3-4b                 | google.gemma-3-4b-it                            |  ✅   |
+| Gemma-3-12b                | google.gemma-3-12b-it                           |  ✅   |
+| Gemma-3-27b                | google.gemma-3-27b-it                           |  ✅   |
+| Kimi-K2                    | moonshot.kimi-k2-thinking                       |  ❌   |
+| Kimi-K2-Thinking           | moonshot.kimi-k2-thinking                       |  ❌   |
+| Kimi-K2.5                  | moonshotai.kimi-k2.5                            |  ✅   |
+| Kimi-K2.5-Thinking         | moonshotai.kimi-k2.5                            |  ✅   |
+| MiniMax-M2                 | minimax.minimax-m2                              |  ❌   |
+| MiniMax-M2.1               | minimax.minimax-m2.1                            |  ❌   |
+| MiniMax-M2.5               | minimax.minimax-m2.5                            |  ❌   |
+| Nemotron-Super-3-120B      | nvidia.nemotron-super-3-120b                    |  ❌   |
+| Nemotron-Nano-12B-v2       | nvidia.nemotron-nano-12b-v2                     |  ✅   |
+| Nemotron-Nano-9B-v2        | nvidia.nemotron-nano-9b-v2                      |  ❌   |
+| Nemotron-Nano-3-30B        | nvidia.nemotron-nano-3-30b                      |  ❌   |
+| GLM-4.7                    | zai.glm-4.7                                     |  ❌   |
+| GLM-4.7-Flash              | zai.glm-4.7-flash                               |  ❌   |
+| GLM-5                      | zai.glm-5                                       |  ❌   |
+| Palmyra-Vision-7B          | writer.palmyra-vision-7b                        |  ✅   |
+| GPT-5.4                    | us.openai.gpt-5.4                               |  ✅   |
+| GPT-5.5                    | us.openai.gpt-5.5                               |  ✅   |
+| GPT-5.6-Luna               | us.openai.gpt-5.6-luna                          |  ✅   |
+| GPT-5.6-Sol                | us.openai.gpt-5.6-sol                           |  ✅   |
+| GPT-5.6-Terra              | us.openai.gpt-5.6-terra                         |  ✅   |
+| GPT-6-Astra                | us.openai.gpt-6-astra                           |  ✅   |
+| GPT-6-Luna                 | us.openai.gpt-6-luna                            |  ✅   |
+| GPT-6-Sol                  | us.openai.gpt-6-sol                             |  ✅   |
+| GPT-6.1-Sol                | us.openai.gpt-6.1-sol                           |  ✅   |
+| GPT-6.1-Terra              | us.openai.gpt-6.1-terra                         |  ✅   |
+| GPT-6.2-Astra              | us.openai.gpt-6.2-astra                         |  ✅   |
+| GPT-6.2-Sol                | us.openai.gpt-6.2-sol                           |  ✅   |
+| Grok-4.6                   | us.xai.grok-4.6                                 |  ✅   |
+| Grok-4.7                   | us.xai.grok-4.7                                 |  ✅   |
+| Kimi-K3                    | us.moonshotai.kimi-k3                           |  ✅   |
+| Kimi-K3.1                  | us.moonshotai.kimi-k3.1                         |  ✅   |
+| GLM-5.3                    | us.zai.glm-5.3                                  |  ❌   |
+| Devstral-2-123B            | mistral.devstral-2-123b                         |  ❌   |
+| GPT-OSS-Safeguard-120B     | openai.gpt-oss-safeguard-120b                   |  ❌   |
+| GPT-OSS-Safeguard-20B      | openai.gpt-oss-safeguard-20b                    |  ❌   |
 
 To return the list progrmatically you can import and call `listBedrockWrapperSupportedModels`:  
 ```javascript
@@ -200,7 +229,7 @@ Please modify the `bedrock_models.js` file and submit a PR 🏆 or create an Iss
 ### Thinking Models
 
 Some models support extended reasoning capabilities through "thinking mode". These models include:
-- **Claude models**: Claude-4-5-Opus-Thinking, Claude-4-1-Opus-Thinking, Claude-4-Opus-Thinking, Claude-4-5-Sonnet-Thinking, Claude-4-5-Haiku-Thinking, Claude-4-Sonnet-Thinking, Claude-3-7-Sonnet-Thinking
+- **Claude models**: every `Claude-*-Thinking` entry (e.g. Claude-Opus-4-7-Thinking, Claude-4-5-Opus-Thinking). Claude 5.x / Fable / Opus 4.8 Thinking entries use adaptive thinking (the model decides its own reasoning budget)
 - **GPT-OSS models**: GPT-OSS-120B-Thinking, GPT-OSS-20B-Thinking
 - **Kimi models**: Kimi-K2-Thinking (preserves reasoning tags in output)
 
@@ -209,7 +238,7 @@ To use thinking mode and see the model's reasoning process, set `include_thinkin
 ```javascript
 const openaiChatCompletionsCreateObject = {
     "messages": messages,
-    "model": "Claude-4-5-Sonnet-Thinking",
+    "model": "Claude-Opus-4-7-Thinking",
     "max_tokens": 4000,
     "stream": true,
     "temperature": 1.0, // Thinking models require temperature of 1.0
@@ -233,7 +262,7 @@ for await (const chunk of bedrockWrapper(awsCreds, openaiChatCompletionsCreateOb
 
 ### Image Support
 
-For models with image support (Claude 4+ series including Claude Opus 4.6, Claude Sonnet 4.6, Claude 4.5 Opus, Claude 4.5 Sonnet, Claude 4.5 Haiku, Claude 3.7 Sonnet, Claude 3.5 Sonnet, Claude 3 Haiku, Nova Pro, Nova Lite, Nova 2 Lite, Mistral Large 3, Ministral 3 series, Gemma 3 series, and Llama 4 series), you can include images in your messages using the following format (not all models support system prompts):
+For models with image support (Claude 4+ series including Claude Opus 4.6, Claude Sonnet 4.6, Claude 4.5 Opus, Claude 4.5 Haiku, Nova Pro, Nova Lite, Nova 2 Lite, Mistral Large 3, Ministral 3 series, Gemma 3 series, and Kimi, GPT-5/6 and Grok models), you can include images in your messages using the following format (not all models support system prompts):
 
 ```javascript
 messages = [
@@ -303,7 +332,7 @@ const openaiChatCompletionsCreateObject = {
 - ✅ **Gemma models**: Fully supported
 - ✅ **Kimi models**: Fully supported
 - ✅ **MiniMax models**: Fully supported
-- ❌ **Llama models**: Not supported (AWS Bedrock limitation)
+- ❌ **Llama models**: not in the catalog (Bedrock LEGACY)
 
 **Features:**
 - Compatible with OpenAI's `stop` parameter (single string or array)
@@ -336,11 +365,9 @@ Some AWS Bedrock models have specific parameter restrictions that are automatica
 - Claude-Opus-4-6
 - Claude-Sonnet-4-6
 - Claude-4-5-Opus & Claude-4-5-Opus-Thinking
-- Claude-4-5-Sonnet & Claude-4-5-Sonnet-Thinking
 - Claude-4-5-Haiku & Claude-4-5-Haiku-Thinking
 - Claude-4-Sonnet & Claude-4-Sonnet-Thinking
 - Claude-4-Opus & Claude-4-Opus-Thinking
-- Claude-4-1-Opus & Claude-4-1-Opus-Thinking
 
 ---
 

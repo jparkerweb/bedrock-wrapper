@@ -198,7 +198,6 @@ async function main() {
 
     // Test a subset of models for efficiency (you can test all if needed)
     const modelsToTest = [
-        "Claude-4-1-Opus",
         "Claude-3-5-Sonnet-v2",
         "Claude-3-Haiku", 
         "Nova-Pro",
@@ -207,7 +206,6 @@ async function main() {
         "GPT-OSS-120B-Thinking",
         "GPT-OSS-20B",
         "GPT-OSS-20B-Thinking",
-        "Llama-3-3-70b",
         "Mistral-7b"
     ].filter(m => availableModels.includes(m));
 
@@ -401,4 +399,4 @@ console.log('\n');
 main().catch(async (error) => {
     await logOutput(`Fatal Error: ${error.message}`, 'error');
     console.error(error);
-});
+});

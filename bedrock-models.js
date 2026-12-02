@@ -7,14 +7,546 @@
 
 export const bedrock_models = [
     {
+        // ======================
+        // == Claude Fable 5.2 ==
+        // ======================
+        "modelName":                     "Claude-Fable-5-2",
+        "modelId":                       "us.anthropic.claude-fable-5-2",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===============================
+        // == Claude Fable 5.2 Thinking ==
+        // ===============================
+        "modelName":                     "Claude-Fable-5-2-Thinking",
+        "modelId":                       "us.anthropic.claude-fable-5-2",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ======================
+        // == Claude Fable 5.1 ==
+        // ======================
+        "modelName":                     "Claude-Fable-5-1",
+        "modelId":                       "us.anthropic.claude-fable-5-1",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===============================
+        // == Claude Fable 5.1 Thinking ==
+        // ===============================
+        "modelName":                     "Claude-Fable-5-1-Thinking",
+        "modelId":                       "us.anthropic.claude-fable-5-1",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ====================
+        // == Claude Fable 5 ==
+        // ====================
+        "modelName":                     "Claude-Fable-5",
+        "modelId":                       "us.anthropic.claude-fable-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =============================
+        // == Claude Fable 5 Thinking ==
+        // =============================
+        "modelName":                     "Claude-Fable-5-Thinking",
+        "modelId":                       "us.anthropic.claude-fable-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =====================
+        // == Claude Opus 5.5 ==
+        // =====================
+        "modelName":                     "Claude-Opus-5-5",
+        "modelId":                       "us.anthropic.claude-opus-5-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ==============================
+        // == Claude Opus 5.5 Thinking ==
+        // ==============================
+        "modelName":                     "Claude-Opus-5-5-Thinking",
+        "modelId":                       "us.anthropic.claude-opus-5-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===================
+        // == Claude Opus 5 ==
+        // ===================
+        "modelName":                     "Claude-Opus-5",
+        "modelId":                       "us.anthropic.claude-opus-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ============================
+        // == Claude Opus 5 Thinking ==
+        // ============================
+        "modelName":                     "Claude-Opus-5-Thinking",
+        "modelId":                       "us.anthropic.claude-opus-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =====================
+        // == Claude Opus 4.8 ==
+        // =====================
+        "modelName":                     "Claude-Opus-4-8",
+        "modelId":                       "us.anthropic.claude-opus-4-8",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ==============================
+        // == Claude Opus 4.8 Thinking ==
+        // ==============================
+        "modelName":                     "Claude-Opus-4-8-Thinking",
+        "modelId":                       "us.anthropic.claude-opus-4-8",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =======================
+        // == Claude Sonnet 5.5 ==
+        // =======================
+        "modelName":                     "Claude-Sonnet-5-5",
+        "modelId":                       "us.anthropic.claude-sonnet-5-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 65536,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ================================
+        // == Claude Sonnet 5.5 Thinking ==
+        // ================================
+        "modelName":                     "Claude-Sonnet-5-5-Thinking",
+        "modelId":                       "us.anthropic.claude-sonnet-5-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 65536,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =====================
+        // == Claude Sonnet 5 ==
+        // =====================
+        "modelName":                     "Claude-Sonnet-5",
+        "modelId":                       "us.anthropic.claude-sonnet-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 65536,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ==============================
+        // == Claude Sonnet 5 Thinking ==
+        // ==============================
+        "modelName":                     "Claude-Sonnet-5-Thinking",
+        "modelId":                       "us.anthropic.claude-sonnet-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 65536,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ======================
+        // == Claude Haiku 5.5 ==
+        // ======================
+        "modelName":                     "Claude-Haiku-5-5",
+        "modelId":                       "us.anthropic.claude-haiku-5-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 65536,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===============================
+        // == Claude Haiku 5.5 Thinking ==
+        // ===============================
+        "modelName":                     "Claude-Haiku-5-5-Thinking",
+        "modelId":                       "us.anthropic.claude-haiku-5-5",  // cross-region inference profile
+        "vision":                        true,
+        "messages_api":                  true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      true,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 65536,
+        "stop_sequences_param_name":     "stop_sequences",
+        "response_chunk_element":        "delta.text",
+        "response_nonchunk_element":     "content[0].text",
+        "thinking_response_chunk_element": "delta.thinking",
+        "thinking_response_nonchunk_element": "content[0].thinking",
+        "special_request_schema": {
+            "anthropic_version": "bedrock-2023-05-31",
+            "anthropic_beta": ["output-128k-2025-02-19"],
+            "thinking": {
+                "type": "adaptive"
+            },
+        },
+        "image_support": {
+            "max_image_size": 20971520,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
         // =====================
         // == Claude Opus 4.7 ==
         // =====================
         "modelName":                     "Claude-Opus-4-7",
-        // "modelId":                       "anthropic.claude-opus-4-7-v1",  // single-region
-        "modelId":                       "us.anthropic.claude-opus-4-7-v1",  // cross-region inference profile
+        // "modelId":                       "anthropic.claude-opus-4-7",  // single-region
+        "modelId":                       "us.anthropic.claude-opus-4-7",  // cross-region inference profile
         "vision":                        true,
         "messages_api":                  true,
+        "temperature_unsupported":       true,
         "system_as_separate_field":      true,
         "display_role_names":            true,
         "max_tokens_param_name":         "max_tokens",
@@ -39,10 +571,11 @@ export const bedrock_models = [
         // == Claude Opus 4.7 Thinking ==
         // ==============================
         "modelName":                     "Claude-Opus-4-7-Thinking",
-        // "modelId":                       "anthropic.claude-opus-4-7-v1",  // single-region
-        "modelId":                       "us.anthropic.claude-opus-4-7-v1",  // cross-region inference profile
+        // "modelId":                       "anthropic.claude-opus-4-7",  // single-region
+        "modelId":                       "us.anthropic.claude-opus-4-7",  // cross-region inference profile
         "vision":                        true,
         "messages_api":                  true,
+        "temperature_unsupported":       true,
         "system_as_separate_field":      true,
         "display_role_names":            true,
         "max_tokens_param_name":         "max_tokens",
@@ -56,8 +589,7 @@ export const bedrock_models = [
             "anthropic_version": "bedrock-2023-05-31",
             "anthropic_beta": ["output-128k-2025-02-19"],
             "thinking": {
-                "type": "enabled",
-                "budget_tokens": 16000
+                "type": "adaptive"
             },
         },
         "image_support": {
@@ -183,127 +715,6 @@ export const bedrock_models = [
         }
     },
     {
-        // =====================
-        // == Claude 4.1 Opus ==
-        // =====================
-        "modelName":                     "Claude-4-1-Opus",
-        // "modelId":                       "anthropic.claude-opus-4-1-20250805-v1:0",
-        "modelId":                       "us.anthropic.claude-opus-4-1-20250805-v1:0",
-        "vision":                        true,
-        "messages_api":                  true,
-        "system_as_separate_field":      true,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 131072,
-        "stop_sequences_param_name":     "stop_sequences",
-        "response_chunk_element":        "delta.text",
-        "response_nonchunk_element":     "content[0].text",
-        "thinking_response_chunk_element": "delta.thinking",
-        "thinking_response_nonchunk_element": "content[0].thinking",
-        "special_request_schema": {
-            "anthropic_version": "bedrock-2023-05-31",
-            "anthropic_beta": ["output-128k-2025-02-19"],
-        },
-        "image_support": {
-            "max_image_size": 20971520, // 20MB
-            "supported_formats": ["jpeg", "png", "gif", "webp"],
-            "max_images_per_request": 10
-        }
-    },
-    {
-        // ==============================
-        // == Claude 4.1 Opus Thinking ==
-        // ==============================
-        "modelName":                     "Claude-4-1-Opus-Thinking",
-        // "modelId":                       "anthropic.claude-opus-4-1-20250805-v1:0",
-        "modelId":                       "us.anthropic.claude-opus-4-1-20250805-v1:0",
-        "vision":                        true,
-        "messages_api":                  true,
-        "system_as_separate_field":      true,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 131072,
-        "stop_sequences_param_name":     "stop_sequences",
-        "response_chunk_element":        "delta.text",
-        "response_nonchunk_element":     "content[0].text",
-        "thinking_response_chunk_element": "delta.thinking",
-        "thinking_response_nonchunk_element": "content[0].thinking",
-        "special_request_schema": {
-            "anthropic_version": "bedrock-2023-05-31",
-            "anthropic_beta": ["output-128k-2025-02-19"],
-            "thinking": {
-                "type": "enabled",
-                "budget_tokens": 16000
-            },
-        },
-        "image_support": {
-            "max_image_size": 20971520, // 20MB
-            "supported_formats": ["jpeg", "png", "gif", "webp"],
-            "max_images_per_request": 10
-        }
-    },
-
-    {
-        // =======================
-        // == Claude 4.5 Sonnet ==
-        // =======================
-        "modelName":                     "Claude-4-5-Sonnet",
-        // "modelId":                       "anthropic.claude-sonnet-4-5-20250929-v1:0",
-        "modelId":                       "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
-        "vision":                        true,
-        "messages_api":                  true,
-        "system_as_separate_field":      true,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 131072,
-        "stop_sequences_param_name":     "stop_sequences",
-        "response_chunk_element":        "delta.text",
-        "response_nonchunk_element":     "content[0].text",
-        "thinking_response_chunk_element": "delta.thinking",
-        "thinking_response_nonchunk_element": "content[0].thinking",
-        "special_request_schema": {
-            "anthropic_version": "bedrock-2023-05-31",
-            "anthropic_beta": ["output-128k-2025-02-19"],
-        },
-        "image_support": {
-            "max_image_size": 20971520, // 20MB
-            "supported_formats": ["jpeg", "png", "gif", "webp"],
-            "max_images_per_request": 10
-        }
-    },
-    {
-        // ================================
-        // == Claude 4.5 Sonnet Thinking ==
-        // ================================
-        "modelName":                     "Claude-4-5-Sonnet-Thinking",
-        // "modelId":                       "anthropic.claude-sonnet-4-5-20250929-v1:0",
-        "modelId":                       "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
-        "vision":                        true,
-        "messages_api":                  true,
-        "system_as_separate_field":      true,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 131072,
-        "stop_sequences_param_name":     "stop_sequences",
-        "response_chunk_element":        "delta.text",
-        "response_nonchunk_element":     "content[0].text",
-        "thinking_response_chunk_element": "delta.thinking",
-        "thinking_response_nonchunk_element": "content[0].thinking",
-        "special_request_schema": {
-            "anthropic_version": "bedrock-2023-05-31",
-            "anthropic_beta": ["output-128k-2025-02-19"],
-            "thinking": {
-                "type": "enabled",
-                "budget_tokens": 16000
-            },
-        },
-        "image_support": {
-            "max_image_size": 20971520, // 20MB
-            "supported_formats": ["jpeg", "png", "gif", "webp"],
-            "max_images_per_request": 10
-        }
-    },
-    {
         // ======================
         // == Claude 4.5 Haiku ==
         // ======================
@@ -363,155 +774,6 @@ export const bedrock_models = [
             "max_images_per_request": 10
         }
     },
-    {
-        // =====================
-        // == Claude 4 Sonnet ==
-        // =====================
-        "modelName":                     "Claude-4-Sonnet",
-        // "modelId":                       "anthropic.claude-sonnet-4-20250514-v1:0",
-        "modelId":                       "us.anthropic.claude-sonnet-4-20250514-v1:0",
-        "vision":                        true,
-        "messages_api":                  true,
-        "system_as_separate_field":      true,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 131072,
-        "stop_sequences_param_name":     "stop_sequences",
-        "response_chunk_element":        "delta.text",
-        "response_nonchunk_element":     "content[0].text",
-        "thinking_response_chunk_element": "delta.thinking",
-        "thinking_response_nonchunk_element": "content[0].thinking",
-        "special_request_schema": {
-            "anthropic_version": "bedrock-2023-05-31",
-            "anthropic_beta": ["output-128k-2025-02-19"],
-        },
-        "image_support": {
-            "max_image_size": 20971520, // 20MB
-            "supported_formats": ["jpeg", "png", "gif", "webp"],
-            "max_images_per_request": 10
-        }
-    },
-    {
-        // ==============================
-        // == Claude 4 Sonnet Thinking ==
-        // ==============================
-        "modelName":                     "Claude-4-Sonnet-Thinking",
-        // "modelId":                       "anthropic.claude-sonnet-4-20250514-v1:0",
-        "modelId":                       "us.anthropic.claude-sonnet-4-20250514-v1:0",
-        "vision":                        true,
-        "messages_api":                  true,
-        "system_as_separate_field":      true,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 131072,
-        "stop_sequences_param_name":     "stop_sequences",
-        "response_chunk_element":        "delta.text",
-        "response_nonchunk_element":     "content[0].text",
-        "thinking_response_chunk_element": "delta.thinking",
-        "thinking_response_nonchunk_element": "content[0].thinking",
-        "special_request_schema": {
-            "anthropic_version": "bedrock-2023-05-31",
-            "anthropic_beta": ["output-128k-2025-02-19"],
-            "thinking": {
-                "type": "enabled",
-                "budget_tokens": 16000
-            },
-        },
-        "image_support": {
-            "max_image_size": 20971520, // 20MB
-            "supported_formats": ["jpeg", "png", "gif", "webp"],
-            "max_images_per_request": 10
-        }
-    },
-
-
-
-
-    {
-        // ===================
-        // == Llama 3.3 70b ==
-        // ===================
-        "modelName":                     "Llama-3-3-70b",
-        // "modelId":                       "meta.llama3-3-70b-instruct-v1:0",
-        "modelId":                       "us.meta.llama3-3-70b-instruct-v1:0",
-        "vision":                        false,
-        "messages_api":                  false,
-        "bos_text":                      "<|begin_of_text|>",
-        "role_system_message_prefix":    "",
-        "role_system_message_suffix":    "",
-        "role_system_prefix":            "<|start_header_id|>",
-        "role_system_suffix":            "<|end_header_id|>",
-        "role_user_message_prefix":      "",
-        "role_user_message_suffix":      "",
-        "role_user_prefix":              "<|start_header_id|>",
-        "role_user_suffix":              "<|end_header_id|>",
-        "role_assistant_message_prefix": "",
-        "role_assistant_message_suffix": "",
-        "role_assistant_prefix":         "<|start_header_id|>",
-        "role_assistant_suffix":         "<|end_header_id|>",
-        "eom_text":                      "<|eot_id|>",
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_gen_len",
-        "max_supported_response_tokens": 2048,
-        "response_chunk_element":        "generation"
-    },
-    {
-        // ======================
-        // == Llama 4 Scout 17b ==
-        // ======================
-        "modelName":                     "Llama-4-Scout-17b",
-        // "modelId":                    "meta.llama4-scout-17b-instruct-v1:0",
-        "modelId":                       "us.meta.llama4-scout-17b-instruct-v1:0",
-        "vision":                        true,
-        "messages_api":                  false,
-        "bos_text":                      "<|begin_of_text|>",
-        "role_system_message_prefix":    "",
-        "role_system_message_suffix":    "",
-        "role_system_prefix":            "<|start_header_id|>",
-        "role_system_suffix":            "<|end_header_id|>",
-        "role_user_message_prefix":      "",
-        "role_user_message_suffix":      "",
-        "role_user_prefix":              "<|start_header_id|>",
-        "role_user_suffix":              "<|end_header_id|>",
-        "role_assistant_message_prefix": "",
-        "role_assistant_message_suffix": "",
-        "role_assistant_prefix":         "<|start_header_id|>",
-        "role_assistant_suffix":         "<|end_header_id|>",
-        "eom_text":                      "<|eot_id|>",
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_gen_len",
-        "max_supported_response_tokens": 2048,
-        "response_chunk_element":        "generation"
-    },
-    {
-        // ========================
-        // == Llama 4 Maverick 17b ==
-        // ========================
-        "modelName":                     "Llama-4-Maverick-17b",
-        // "modelId":                    "meta.llama4-maverick-17b-instruct-v1:0",
-        "modelId":                       "us.meta.llama4-maverick-17b-instruct-v1:0",
-        "vision":                        true,
-        "messages_api":                  false,
-        "bos_text":                      "<|begin_of_text|>",
-        "role_system_message_prefix":    "",
-        "role_system_message_suffix":    "",
-        "role_system_prefix":            "<|start_header_id|>",
-        "role_system_suffix":            "<|end_header_id|>",
-        "role_user_message_prefix":      "",
-        "role_user_message_suffix":      "",
-        "role_user_prefix":              "<|start_header_id|>",
-        "role_user_suffix":              "<|end_header_id|>",
-        "role_assistant_message_prefix": "",
-        "role_assistant_message_suffix": "",
-        "role_assistant_prefix":         "<|start_header_id|>",
-        "role_assistant_suffix":         "<|end_header_id|>",
-        "eom_text":                      "<|eot_id|>",
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_gen_len",
-        "max_supported_response_tokens": 2048,
-        "response_chunk_element":        "generation"
-    },
-
     {
         // ===============
         // == Nova Pro ==
@@ -931,53 +1193,6 @@ export const bedrock_models = [
     },
     {
         // ====================
-        // == Qwen3-Coder-Next ==
-        // ====================
-        "modelName":                     "Qwen3-Coder-Next",
-        "modelId":                       "qwen.qwen3-coder-next",
-        "vision":                        false,
-        "messages_api":                  true,
-        "system_as_separate_field":      false,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 32768,
-        "stop_sequences_param_name":     "stop",
-        "response_chunk_element":        "choices[0].delta.content",
-        "response_nonchunk_element":     "choices[0].message.content",
-        "special_request_schema": {}
-    },
-    {
-        // =================
-        // == DeepSeek-R1 ==
-        // =================
-        "modelName":                     "DeepSeek-R1",
-        // "modelId":                       "deepseek.r1-v1:0",
-        "modelId":                       "us.deepseek.r1-v1:0",
-        "vision":                        false,
-        "messages_api":                  false,
-        "bos_text":                      "",
-        "role_system_message_prefix":    "",
-        "role_system_message_suffix":    "",
-        "role_system_prefix":            "",
-        "role_system_suffix":            "",
-        "role_user_message_prefix":      "",
-        "role_user_message_suffix":      "",
-        "role_user_prefix":              "",
-        "role_user_suffix":              "",
-        "role_assistant_message_prefix": "",
-        "role_assistant_message_suffix": "",
-        "role_assistant_prefix":         "",
-        "role_assistant_suffix":         "",
-        "eom_text":                      "",
-        "display_role_names":            false,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 8192,
-        "stop_sequences_param_name":     "stop",
-        "response_chunk_element":        "choices[0].text",
-        "special_request_schema": {}
-    },
-    {
-        // ====================
         // == DeepSeek-V3.1 ==
         // ====================
         "modelName":                     "DeepSeek-V3.1",
@@ -1214,7 +1429,6 @@ export const bedrock_models = [
         "response_nonchunk_element":     "choices[0].message.content",
         "special_request_schema": {}
     },
-
     {
         // ========================================
         // == NVIDIA Nemotron Models ==
@@ -1290,7 +1504,6 @@ export const bedrock_models = [
         "response_nonchunk_element":     "choices[0].message.content",
         "special_request_schema": {}
     },
-
     {
         // ========================================
         // == Z.AI GLM Models ==
@@ -1344,43 +1557,6 @@ export const bedrock_models = [
         "response_nonchunk_element":     "choices[0].message.content",
         "special_request_schema": {}
     },
-
-    {
-        // ========================================
-        // == Writer Palmyra Models ==
-        // ========================================
-        // == Palmyra-X4 ==
-        // ================
-        "modelName":                     "Palmyra-X4",
-        "modelId":                       "writer.palmyra-x4-v1:0",
-        "vision":                        false,
-        "messages_api":                  true,
-        "system_as_separate_field":      false,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 8192,
-        "stop_sequences_param_name":     "stop",
-        "response_chunk_element":        "choices[0].delta.content",
-        "response_nonchunk_element":     "choices[0].message.content",
-        "special_request_schema": {}
-    },
-    {
-        // ================
-        // == Palmyra-X5 ==
-        // ================
-        "modelName":                     "Palmyra-X5",
-        "modelId":                       "writer.palmyra-x5-v1:0",
-        "vision":                        false,
-        "messages_api":                  true,
-        "system_as_separate_field":      false,
-        "display_role_names":            true,
-        "max_tokens_param_name":         "max_tokens",
-        "max_supported_response_tokens": 8192,
-        "stop_sequences_param_name":     "stop",
-        "response_chunk_element":        "choices[0].delta.content",
-        "response_nonchunk_element":     "choices[0].message.content",
-        "special_request_schema": {}
-    },
     {
         // =======================
         // == Palmyra-Vision-7B ==
@@ -1402,5 +1578,461 @@ export const bedrock_models = [
             "supported_formats": ["jpeg", "png", "gif", "webp"],
             "max_images_per_request": 10
         }
-    }
+    },
+    {
+        // =============
+        // == GPT-5.4 ==
+        // =============
+        "modelName":                     "GPT-5.4",
+        "modelId":                       "us.openai.gpt-5.4",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =============
+        // == GPT-5.5 ==
+        // =============
+        "modelName":                     "GPT-5.5",
+        "modelId":                       "us.openai.gpt-5.5",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ==================
+        // == GPT-5.6-Luna ==
+        // ==================
+        "modelName":                     "GPT-5.6-Luna",
+        "modelId":                       "us.openai.gpt-5.6-luna",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =================
+        // == GPT-5.6-Sol ==
+        // =================
+        "modelName":                     "GPT-5.6-Sol",
+        "modelId":                       "us.openai.gpt-5.6-sol",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===================
+        // == GPT-5.6-Terra ==
+        // ===================
+        "modelName":                     "GPT-5.6-Terra",
+        "modelId":                       "us.openai.gpt-5.6-terra",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =================
+        // == GPT-6-Astra ==
+        // =================
+        "modelName":                     "GPT-6-Astra",
+        "modelId":                       "us.openai.gpt-6-astra",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ================
+        // == GPT-6-Luna ==
+        // ================
+        "modelName":                     "GPT-6-Luna",
+        "modelId":                       "us.openai.gpt-6-luna",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===============
+        // == GPT-6-Sol ==
+        // ===============
+        "modelName":                     "GPT-6-Sol",
+        "modelId":                       "us.openai.gpt-6-sol",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =================
+        // == GPT-6.1-Sol ==
+        // =================
+        "modelName":                     "GPT-6.1-Sol",
+        "modelId":                       "us.openai.gpt-6.1-sol",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===================
+        // == GPT-6.1-Terra ==
+        // ===================
+        "modelName":                     "GPT-6.1-Terra",
+        "modelId":                       "us.openai.gpt-6.1-terra",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===================
+        // == GPT-6.2-Astra ==
+        // ===================
+        "modelName":                     "GPT-6.2-Astra",
+        "modelId":                       "us.openai.gpt-6.2-astra",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =================
+        // == GPT-6.2-Sol ==
+        // =================
+        "modelName":                     "GPT-6.2-Sol",
+        "modelId":                       "us.openai.gpt-6.2-sol",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ==============
+        // == Grok-4.6 ==
+        // ==============
+        "modelName":                     "Grok-4.6",
+        "modelId":                       "us.xai.grok-4.6",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ==============
+        // == Grok-4.7 ==
+        // ==============
+        "modelName":                     "Grok-4.7",
+        "modelId":                       "us.xai.grok-4.7",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =============
+        // == Kimi-K3 ==
+        // =============
+        "modelName":                     "Kimi-K3",
+        "modelId":                       "us.moonshotai.kimi-k3",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // ===============
+        // == Kimi-K3.1 ==
+        // ===============
+        "modelName":                     "Kimi-K3.1",
+        "modelId":                       "us.moonshotai.kimi-k3.1",
+        "vision":                        true,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "temperature_unsupported":       true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {},
+        "image_support": {
+            "max_image_size": 5242880,
+            "supported_formats": ["jpeg", "png", "gif", "webp"],
+            "max_images_per_request": 10
+        }
+    },
+    {
+        // =============
+        // == GLM-5.3 ==
+        // =============
+        "modelName":                     "GLM-5.3",
+        "modelId":                       "us.zai.glm-5.3",
+        "vision":                        false,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 131072,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {}
+    },
+    {
+        // =====================
+        // == Devstral-2-123B ==
+        // =====================
+        "modelName":                     "Devstral-2-123B",
+        "modelId":                       "mistral.devstral-2-123b",
+        "vision":                        false,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 32768,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {}
+    },
+    {
+        // ============================
+        // == GPT-OSS-Safeguard-120B ==
+        // ============================
+        "modelName":                     "GPT-OSS-Safeguard-120B",
+        "modelId":                       "openai.gpt-oss-safeguard-120b",
+        "vision":                        false,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 5000,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {}
+    },
+    {
+        // ===========================
+        // == GPT-OSS-Safeguard-20B ==
+        // ===========================
+        "modelName":                     "GPT-OSS-Safeguard-20B",
+        "modelId":                       "openai.gpt-oss-safeguard-20b",
+        "vision":                        false,
+        "messages_api":                  true,
+        "converse_api_only":             true,
+        "system_as_separate_field":      false,
+        "display_role_names":            true,
+        "max_tokens_param_name":         "max_tokens",
+        "max_supported_response_tokens": 5000,
+        "stop_sequences_param_name":     "stop",
+        "response_chunk_element":        "choices[0].delta.content",
+        "response_nonchunk_element":     "choices[0].message.content",
+        "special_request_schema": {}
+    },
 ];

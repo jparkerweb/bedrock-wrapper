@@ -54,7 +54,6 @@ async function main() {
     console.log("Testing DeepSeek Models\n");
     console.log("=".repeat(50));
 
-    await testDeepSeekModel("DeepSeek-R1");
     await testDeepSeekModel("DeepSeek-V3.1");
 
     console.log("\n" + "=".repeat(50));

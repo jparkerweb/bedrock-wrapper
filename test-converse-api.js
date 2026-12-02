@@ -252,14 +252,11 @@ async function main() {
 
     // Select representative models from each family for testing
     const modelsToTest = [
-        "Claude-4-1-Opus",
         "Claude-3-5-Sonnet-v2",
         "Claude-3-Haiku",
         "Nova-Pro",
         "Nova-Lite",
         "Nova-Micro",
-        "Llama-3-3-70b",
-        "Llama-3-2-90b",
         "Mistral-7b",
         "Mistral-Large-2"
     ].filter(m => availableModels.includes(m));
@@ -340,4 +337,4 @@ async function main() {
 main().catch(async (error) => {
     await logOutput(`Fatal Error: ${error.message}`, 'error');
     console.error(error);
-});
+});

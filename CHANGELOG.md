@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.13.0] - 2026-11-23
+
+Catalog synced with the live Bedrock offering (us-west-2 `ListFoundationModels`).
+
+### ✨ Added
+
+- **Claude 5.x family** (each with a `-Thinking` variant): Claude-Fable-5-2, Claude-Fable-5-1, Claude-Fable-5, Claude-Opus-5-5, Claude-Opus-5, Claude-Opus-4-8, Claude-Sonnet-5-5, Claude-Sonnet-5, Claude-Haiku-5-5. Thinking variants use `thinking.type: "adaptive"`.
+- **OpenAI GPT-5.x / 6.x**: GPT-5.4, GPT-5.5, GPT-5.6-Luna/Sol/Terra, GPT-6-Astra/Luna/Sol, GPT-6.1-Sol/Terra, GPT-6.2-Astra/Sol (vision, Converse API only)
+- **xAI**: Grok-4.6, Grok-4.7 (vision, Converse API only)
+- **Moonshot**: Kimi-K3, Kimi-K3.1 (vision, Converse API only)
+- **Z.AI**: GLM-5.3
+- **Mistral**: Devstral-2-123B
+- **OpenAI**: GPT-OSS-Safeguard-120B, GPT-OSS-Safeguard-20B
+- `temperature_unsupported` model flag: the Converse path omits `temperature` for models that reject it
+- Adaptive thinking support (`thinking.type: "adaptive"`) in both Invoke and Converse paths
+
+### 🗑️ Removed (no longer offered by Bedrock)
+
+- Claude-4-Sonnet, Claude-4-Sonnet-Thinking
+- Qwen3-Coder-Next
+- Claude-4-1-Opus, Claude-4-1-Opus-Thinking, Claude-4-5-Sonnet, Claude-4-5-Sonnet-Thinking, DeepSeek-R1, Llama-3-3-70b, Llama-4-Scout-17b, Llama-4-Maverick-17b (marked LEGACY by Bedrock)
+- Palmyra-X4, Palmyra-X5 (LEGACY; dropped by request, no longer invocable on-demand)
+
+### 🔄 Changed
+
+- Updated dependencies: `sharp` 0.34 → 0.35 (includes a high-severity security fix), `dotenv` 17 → 18 and `@aws-sdk/client-bedrock-runtime` 3.1048 → 3.1175
+
+### 🐛 Fixed
+
+- Claude-Opus-4-7 / -Thinking: modelId was `us.anthropic.claude-opus-4-7-v1` (invalid); now `us.anthropic.claude-opus-4-7`. These models also require `temperature_unsupported` and adaptive thinking, now set.
+- `temperature_unsupported` is also honored on the Invoke API path
+
 ## [2.12.0] - 2026-05-16
 
 ### 🗑️ Removed (EOL Models)

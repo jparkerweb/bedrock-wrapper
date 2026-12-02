@@ -297,6 +297,12 @@ function buildInvokePrompt(message_cleaned, awsModel) {
 }
 
 // Build request object for Invoke API (model-specific)
+// thinking is "enabled" (budget_tokens) or "adaptive" (model decides, newer Claude models)
+function isThinkingModel(awsModel) {
+    const type = awsModel.special_request_schema?.thinking?.type;
+    return type === "enabled" || type === "adaptive";
+}
+
 function buildInvokeRequest(prompt, awsModel, max_gen_tokens, temperature, stop_sequences, stop, system_message) {
     if (awsModel.messages_api) {
         // Check if this is a Nova model (has schemaVersion in special_request_schema)
@@ -416,7 +422,7 @@ async function* executeInvokeAPI(client, request, awsModelId, shouldStream, awsM
             }),
         );
         let is_thinking = false;
-        let should_think = awsModel.special_request_schema?.thinking?.type === "enabled";
+        let should_think = isThinkingModel(awsModel);
         
         for await (const event of responseStream.body) {
             const chunk = JSON.parse(new TextDecoder().decode(event.chunk.bytes));
@@ -540,23 +546,30 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
 
         // Handle thinking mode for Claude models
         let budget_tokens;
-        if (awsModel.special_request_schema?.thinking?.type === "enabled") {
+        if (isThinkingModel(awsModel)) {
             // Apply thinking mode constraints for Converse API
             inferenceConfig.temperature = 1; // temperature must be 1 for thinking
             
             // Calculate thinking budget configuration
             budget_tokens = awsModel.special_request_schema?.thinking?.budget_tokens;
-            if (budget_tokens > (max_gen_tokens * 0.8)) {
-                budget_tokens = Math.floor(max_gen_tokens * 0.8);
+            if (budget_tokens !== undefined) {
+                if (budget_tokens > (max_gen_tokens * 0.8)) {
+                    budget_tokens = Math.floor(max_gen_tokens * 0.8);
+                }
+                if (budget_tokens < 1024) {
+                    budget_tokens = 1024;
+                }
+
+                // Ensure max tokens is sufficient for thinking
+                if (inferenceConfig.maxTokens <= budget_tokens) {
+                    inferenceConfig.maxTokens = Math.floor(budget_tokens * 1.2);
+                }
             }
-            if (budget_tokens < 1024) {
-                budget_tokens = 1024;
-            }
-            
-            // Ensure max tokens is sufficient for thinking
-            if (inferenceConfig.maxTokens <= budget_tokens) {
-                inferenceConfig.maxTokens = Math.floor(budget_tokens * 1.2);
-            }
+        }
+
+        // Some models (e.g. GPT-5/6, Grok, Kimi K3) reject the temperature field
+        if (awsModel.temperature_unsupported) {
+            delete inferenceConfig.temperature;
         }
         
         // Add stop sequences if provided (unified format)
@@ -579,12 +592,11 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
         }
         
         // Add thinking configuration for Claude models
-        if (awsModel.special_request_schema?.thinking?.type === "enabled") {
+        if (isThinkingModel(awsModel)) {
             converseRequest.additionalModelRequestFields = {
-                thinking: {
-                    type: "enabled",
-                    budget_tokens: budget_tokens
-                }
+                thinking: budget_tokens !== undefined
+                    ? { type: "enabled", budget_tokens: budget_tokens }
+                    : { type: awsModel.special_request_schema.thinking.type }
             };
             
             if (awsModel.special_request_schema?.anthropic_beta) {
@@ -601,7 +613,7 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
             const responseStream = await client.send(new ConverseStreamCommand(converseRequest));
             
             let is_thinking = false;
-            let should_think = include_thinking_data && awsModel.special_request_schema?.thinking?.type === "enabled";
+            let should_think = include_thinking_data && isThinkingModel(awsModel);
             
             for await (const event of responseStream.stream) {
                 if (event.contentBlockDelta) {
@@ -662,7 +674,7 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
                 for (const contentBlock of response.output.message.content) {
                     // Extract thinking data for Claude models (from reasoningContent)
                     if (include_thinking_data && contentBlock.reasoningContent &&
-                        awsModel.special_request_schema?.thinking?.type === "enabled") {
+                        isThinkingModel(awsModel)) {
                         const reasoningText = contentBlock.reasoningContent.reasoningText?.text;
                         if (reasoningText) {
                             thinking_result += reasoningText;
@@ -671,7 +683,7 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
 
                     // Also check for legacy thinking field format
                     if (include_thinking_data && contentBlock.thinking &&
-                        awsModel.special_request_schema?.thinking?.type === "enabled") {
+                        isThinkingModel(awsModel)) {
                         thinking_result += contentBlock.thinking;
                     }
 
@@ -720,7 +732,7 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
     }
 
     // Handle thinking mode adjustments (Invoke API specific)
-    if (awsModel.special_request_schema?.thinking?.type === "enabled") {
+    if (isThinkingModel(awsModel)) {
         // temperature may only be set to 1 when thinking is enabled
         temperature = 1;
         // budget_tokens can not be greater than 80% of max_gen_tokens
@@ -743,6 +755,10 @@ export async function* bedrockWrapper(awsCreds, openaiChatCompletionsCreateObjec
     }
     
     // Build request for Invoke API (complex, model-specific)
+    // Models that reject temperature: undefined is dropped by JSON.stringify
+    if (awsModel.temperature_unsupported) {
+        temperature = undefined;
+    }
     const request = buildInvokeRequest(prompt, awsModel, max_gen_tokens, temperature, stop_sequences, stop, system_message);
     
     if (logging) {
